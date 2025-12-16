@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshil Nayi - Cybersecurity Researcher</title>
+    <style>
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #252525;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent: #00d4ff;
+            --accent-secondary: #0088ff;
+            --border: #333333;
+            --success: #4ade80;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1.2rem 2rem;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            margin-top: 70px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.08) 0%, transparent 70%);
+            transform: translate(200px, -250px);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .tagline {
+            font-size: 1rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.8rem;
+            border-radius: 4px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-dark);
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-secondary);
+            border-color: var(--accent-secondary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-tertiary);
+            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .stat-badge {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Experience */
+        .experience-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .experience-item:hover {
+            border-color: var(--accent);
+            background: var(--bg-tertiary);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        .experience-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .experience-date {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .experience-item p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-group {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.8rem;
+        }
+
+        .skill-group h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .skill-item::before {
+            content: '▸';
+            color: var(--accent);
+            margin-right: 0.6rem;
+            font-size: 1.2rem;
+        }
+
+        /* Contact */
+        .contact-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .contact-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid var(--accent);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+        }
+
+        .contact-link:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero .subtitle { font-size: 1.1rem; }
+            .nav-links { gap: 1.2rem; font-size: 0.9rem; }
+            h2 { font-size: 1.8rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .skills-container { grid-template-columns: 1fr; }
+            .cta-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">HARSHIL NAYI</div>
+            <ul class="nav-links">
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Cybersecurity Researcher</h1>
+                <p class="subtitle">Penetration Testing | Vulnerability Research | Security Engineering</p>
+                <p class="tagline">Building secure systems. Breaking them better.</p>
+                <div class="cta-buttons">
+                    <a href="https://github.com/harshilnayi" class="btn btn-primary">GitHub</a>
+                    <a href="https://www.linkedin.com/in/harshilnayi" class="btn">LinkedIn</a>
+                    <a href="mailto:harshilnayi115@gmail.com" class="btn">Email</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <!-- BEXSS -->
+                <div class="project-card">
+                    <h3>BEXSS</h3>
+                    <p>Automated XSS vulnerability scanner detecting Reflected, Stored, and DOM-based attacks with advanced payload injection and response analysis.</p>
+                    
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Web Security</span>
+                        <span class="tech-tag">Multi-threading</span>
+                    </div>
+
+                    <div class="project-meta">
+                        <div>
+                            <div class="stat-badge">3 XSS Types</div>
+                            <div style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Detection Coverage</div>
+                        </div>
+                        <a href="https://github.com/harshilnayi/BEXSS" style="color: var(--accent); font-weight: 500; text-decoration: none;">View →</a>
+                    </div>
+                </div>
+
+                <!-- CyberSentinel -->
+                <div class="project-card">
+                    <h3>CyberSentinel</h3>
+                    <p>ML-powered Android APK analysis platform for detecting malicious banking applications using ensemble learning with 95% accuracy.</p>
+                    
+                    <div class="tech-stack">
+                        <span class="tech-tag">Machine Learning</span>
+                        <span class="tech-tag">Android Security</span>
+                        <span class="tech-tag">Static Analysis</span>
+                    </div>
+
+                    <div class="project-meta">
+                        <div>
+                            <div class="stat-badge">95% Accuracy</div>
+                            <div style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Ensemble Models</div>
+                        </div>
+                        <a href="https://github.com/harshilnayi" style="color: var(--accent); font-weight: 500; text-decoration: none;">View →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience" class="container">
+            <h2>Experience</h2>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Cybersecurity R&D Intern</div>
+                        <div style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.3rem;">EncodersPro</div>
+                    </div>
+                    <div class="experience-date">Oct - Nov 2025</div>
+                </div>
+                <p>API security testing, vulnerability assessments, red-team oriented research on real-world CVEs, PoC exploit development, OSINT and network reconnaissance, technical report delivery.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">API Security</span>
+                    <span class="tech-tag">VAPT</span>
+                    <span class="tech-tag">Red Team</span>
+                    <span class="tech-tag">OSINT</span>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Cybersecurity Intern</div>
+                        <div style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.3rem;">CDAC (Centre for Development of Advanced Computing)</div>
+                    </div>
+                    <div class="experience-date">Jun - Jul 2025</div>
+                </div>
+                <p>Hands-on exposure to ethical hacking, vulnerability assessment, exploitation across real-world attack scenarios aligned with OWASP Top 10.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Ethical Hacking</span>
+                    <span class="tech-tag">VA/PT</span>
+                    <span class="tech-tag">OWASP Top 10</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="container">
+            <h2>Technical Expertise</h2>
+            <div class="skills-container">
+                <div class="skill-group">
+                    <h3>Cybersecurity</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">Penetration Testing & VAPT</div>
+                        <div class="skill-item">Web & API Security</div>
+                        <div class="skill-item">OWASP Top 10 Vulnerabilities</div>
+                        <div class="skill-item">Malware Analysis</div>
+                        <div class="skill-item">CVE Research & PoC Development</div>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Programming</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">Python (Automation & Tools)</div>
+                        <div class="skill-item">Bash/Shell Scripting</div>
+                        <div class="skill-item">Automation Scripting</div>
+                        <div class="skill-item">HTML/CSS</div>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Tools & Platforms</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">Burp Suite</div>
+                        <div class="skill-item">Metasploit Framework</div>
+                        <div class="skill-item">Kali Linux</div>
+                        <div class="skill-item">Nmap, Wireshark</div>
+                        <div class="skill-item">OSINT Tooling</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-box">
+                <h3>Open to security research collaborations and opportunities</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 0;">Interested in penetration testing, vulnerability research, or building secure systems?</p>
+                <div class="contact-links">
+                    <a href="mailto:harshilnayi115@gmail.com" class="contact-link">Email</a>
+                    <a href="https://github.com/harshilnayi" class="contact-link">GitHub</a>
+                    <a href="https://www.linkedin.com/in/harshilnayi" class="contact-link">LinkedIn</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Harshil Nayi. Cybersecurity Researcher.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
